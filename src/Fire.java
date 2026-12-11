@@ -1,3 +1,6 @@
+import java.util.LinkedList;
+import java.util.Queue;
+
 public class Fire {
     /**
      * Returns how long it takes for all vulnerable trees to be set on fire if a
@@ -36,10 +39,43 @@ public class Fire {
      * @return the time at which the final tree to be incinerated starts burning
      */
     public static int timeToBurn(char[][] forest, int matchR, int matchC) {
-        // HINT: when adding to your BFS queue, you can include more information than
-        // just a location. What other information might be useful?
+        // If the match isn't lit on a tree, nothing burns
+        if (forest[matchR][matchC] != 't') {
+            return 0;
+        }
 
-        // Implement this AND add more tests!!!
-        return -1;
+        int rows = forest.length;
+        int cols = forest[0].length;
+        boolean[][] visited = new boolean[rows][cols];
+
+        // Each queue entry holds {row, col, time it caught fire}
+        Queue<int[]> queue = new LinkedList<>();
+        queue.add(new int[]{matchR, matchC, 0});
+        visited[matchR][matchC] = true;
+
+        int[][] directions = {{-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+        int maxTime = 0;
+
+        while (!queue.isEmpty()) {
+            int[] current = queue.poll();
+            int r = current[0];
+            int c = current[1];
+            int time = current[2];
+
+            maxTime = Math.max(maxTime, time);
+
+            for (int[] dir : directions) {
+                int newR = r + dir[0];
+                int newC = c + dir[1];
+
+                if (newR >= 0 && newR < rows && newC >= 0 && newC < cols
+                        && !visited[newR][newC] && forest[newR][newC] == 't') {
+                    visited[newR][newC] = true;
+                    queue.add(new int[]{newR, newC, time + 1});
+                }
+            }
+        }
+
+        return maxTime;
     }
 }

@@ -21,5 +21,51 @@ public class FireTest {
         assertEquals(expected, actual);
     }
 
-    // Add more tests!
+    @Test
+    public void testSingleTree() {
+        char[][] forest = {
+            {'t'}
+        };
+
+        assertEquals(0, Fire.timeToBurn(forest, 0, 0));
+    }
+
+    @Test
+    public void testTreeWithNoNeighbors() {
+        char[][] forest = {
+            {'.','.','.'},
+            {'.','t','.'},
+            {'.','.','t'}
+        };
+
+        assertEquals(0, Fire.timeToBurn(forest, 1, 1));
+    }
+
+    @Test
+    public void testMatchOnEmptyGround() {
+        char[][] forest = {
+            {'t','t'},
+            {'.','t'}
+        };
+
+        assertEquals(0, Fire.timeToBurn(forest, 1, 0));
+    }
+
+    @Test
+    public void testStraightLineFromEnd() {
+        char[][] forest = {
+            {'t','t','t','t','t'}
+        };
+
+        assertEquals(4, Fire.timeToBurn(forest, 0, 0));
+    }
+
+    @Test
+    public void testStraightLineFromMiddle() {
+        char[][] forest = {
+            {'t','t','t','t','t'}
+        };
+
+        assertEquals(2, Fire.timeToBurn(forest, 0, 2));
+    }
 }
